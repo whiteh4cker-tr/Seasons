@@ -49,9 +49,13 @@ public class PlayerManager implements Listener {
 
     private void updateTemperatures() {
         for (PlayerTemperature playerTemperature : players.values()) {
-            double newTemperature = temperatureCalculator.calculateTemperature(playerTemperature.getPlayer());
+            Player player = playerTemperature.getPlayer();
+            if (Seasons.getInstance().getConfigManager().isWorldDisabled(player.getWorld())) {
+                continue; // The plugin is disabled in this player's current world
+            }
+            double newTemperature = temperatureCalculator.calculateTemperature(player);
             playerTemperature.setTemperature(newTemperature);
-            temperatureEffects.applyEffects(playerTemperature.getPlayer(), newTemperature);
+            temperatureEffects.applyEffects(player, newTemperature);
             playerTemperature.updateActionBar();
         }
     }

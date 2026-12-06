@@ -55,6 +55,9 @@ public class SummerEffects implements Listener {
         }
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.SUMMER) {
             Entity entity = event.getEntity();
+            if (plugin.getConfigManager().isWorldDisabled(entity.getWorld())) {
+                return;
+            }
             if (jungleAnimals.contains(entity.getType())) {
                 // Check if the entity was already spawned by this logic
                 if (!entity.hasMetadata("summerSpawned")) {
@@ -115,6 +118,9 @@ public class SummerEffects implements Listener {
     public void onBlockGrow(BlockGrowEvent event) {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.SUMMER) {
             Block block = event.getBlock();
+            if (plugin.getConfigManager().isWorldDisabled(block.getWorld())) {
+                return;
+            }
             if (isCrop(block.getType()) && isExposedToSky(block)) {
                 Bukkit.getScheduler().runTaskLater(plugin, () -> {
                     if (block.getState() instanceof org.bukkit.block.data.Ageable) {
@@ -132,6 +138,9 @@ public class SummerEffects implements Listener {
     @EventHandler(priority = EventPriority.LOW)
     public void onWeatherChange(WeatherChangeEvent event) {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.SUMMER && event.toWeatherState()) {
+            if (plugin.getConfigManager().isWorldDisabled(event.getWorld())) {
+                return;
+            }
             event.setCancelled(true);
         }
     }
@@ -140,6 +149,9 @@ public class SummerEffects implements Listener {
     public void onChunkLoad(ChunkLoadEvent event) {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.SUMMER) {
             Chunk chunk = event.getChunk();
+            if (plugin.getConfigManager().isWorldDisabled(chunk.getWorld())) {
+                return;
+            }
             removeFlowers(chunk);
             if (plugin.getConfigManager().isSummerBerryBushSpawningEnabled()) {
                 spawnBerryBushes(chunk);

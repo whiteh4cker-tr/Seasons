@@ -85,6 +85,14 @@
 ```
 # Seasons Plugin - Configuration File
 
+# Disabled Worlds
+# List world names here to disable this plugin in those worlds. Players in these
+# worlds will not have their temperature tracked, and no seasonal effects will
+# happen there. Names are matched exactly; worlds that do not exist are ignored.
+disabled-worlds:
+  - the_nether
+  - world_nether
+
 # Display Temperature Action Bar
 # Set to 'true' to show the temperature action bar, 'false' to hide it entirely.
 display-temperature: true

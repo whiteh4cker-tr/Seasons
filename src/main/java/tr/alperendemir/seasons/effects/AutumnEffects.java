@@ -46,6 +46,9 @@ public class AutumnEffects implements Listener {
         }
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.AUTUMN) {
             LivingEntity entity = event.getEntity();
+            if (plugin.getConfigManager().isWorldDisabled(entity.getWorld())) {
+                return;
+            }
 
             if (autumnAnimals.contains(entity.getType())) {
                 // Check if the entity was already spawned by this logic
@@ -90,6 +93,9 @@ public class AutumnEffects implements Listener {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.AUTUMN) {
             // Don't process the chunk immediately - schedule it for later to avoid blocking the server thread
             final Chunk chunk = event.getChunk();
+            if (plugin.getConfigManager().isWorldDisabled(chunk.getWorld())) {
+                return;
+            }
             
             // Schedule the task to run later, giving the server time to finish its own chunk processing
             Bukkit.getScheduler().runTaskLater(plugin, () -> {

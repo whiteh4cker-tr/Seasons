@@ -1,5 +1,6 @@
 package tr.alperendemir.seasons.config;
 
+import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import tr.alperendemir.seasons.Seasons;
@@ -8,18 +9,22 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ConfigManager {
 
     private final Seasons plugin;
     private FileConfiguration config;
     private FileConfiguration seasonsConfig;
+    private Set<String> disabledWorlds;
 
     public ConfigManager() {
         plugin = Seasons.getInstance();
         saveDefaultConfig();
         config = plugin.getConfig();
         loadSeasonsConfig();
+        loadDisabledWorlds();
     }
 
     public void saveDefaultConfig() {
@@ -28,7 +33,9 @@ public class ConfigManager {
             plugin.saveResource("config.yml", false);
         }
 
-        config = YamlConfiguration.loadConfiguration(configFile);
+        // Use the plugin's own config instance so the bundled defaults below also
+        // apply to existing config.yml files that are missing newer keys.
+        config = plugin.getConfig();
 
         InputStream defaultConfigStream = plugin.getResource("config.yml");
         if (defaultConfigStream != null) {
@@ -91,6 +98,23 @@ public class ConfigManager {
 
     public boolean isDisplayTemperatureEnabled() {
         return config.getBoolean("display-temperature", true);
+    }
+
+    // --- Disabled Worlds ---
+
+    private void loadDisabledWorlds() {
+        // World names are matched exactly against loaded worlds. Entries that do
+        // not match an existing world are never looked up, so they are silently
+        // ignored without printing any warning.
+        disabledWorlds = new HashSet<>(config.getStringList("disabled-worlds"));
+    }
+
+    public boolean isWorldDisabled(String worldName) {
+        return worldName != null && disabledWorlds.contains(worldName);
+    }
+
+    public boolean isWorldDisabled(World world) {
+        return world != null && isWorldDisabled(world.getName());
     }
 
     // --- Temperature Effects ---

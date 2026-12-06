@@ -46,6 +46,9 @@ public class WinterEffects implements Listener {
 
     private void displayAuroraBorealis() {
         for (World world : Bukkit.getWorlds()) {
+            if (plugin.getConfigManager().isWorldDisabled(world)) {
+                continue;
+            }
             if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.WINTER) {
                 if (isNight(world) && new Random().nextInt(100) < 20) { // 20% chance each night
                     for (Player player : world.getPlayers()) {
@@ -87,6 +90,9 @@ public class WinterEffects implements Listener {
         }
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.WINTER) {
             Entity entity = event.getEntity();
+            if (plugin.getConfigManager().isWorldDisabled(entity.getWorld())) {
+                return;
+            }
             // Check if the entity has metadata indicating it was custom spawned
             if (entity.hasMetadata("winterSpawned")) {
                 return; // Ignore entities spawned by this plugin
@@ -156,6 +162,9 @@ public class WinterEffects implements Listener {
     public void onBlockForm(BlockFormEvent event) {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.WINTER) {
             Block block = event.getBlock();
+            if (plugin.getConfigManager().isWorldDisabled(block.getWorld())) {
+                return;
+            }
             if (block.getType() == Material.WATER) {
                 if (isExposedToSky(block)) {
                     event.setCancelled(true);
@@ -169,6 +178,9 @@ public class WinterEffects implements Listener {
     public void onBlockGrow(BlockGrowEvent event) {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.WINTER) {
             Block block = event.getBlock();
+            if (plugin.getConfigManager().isWorldDisabled(block.getWorld())) {
+                return;
+            }
             // Check if the block is a crop/plant and does not have a block above it
             if (isCrop(block.getType()) && isExposedToSky(block)) {
                 event.setCancelled(true); // Prevent growth
@@ -215,7 +227,7 @@ public class WinterEffects implements Listener {
         
         try {
             World world = chunk.getWorld();
-            if (world == null) {
+            if (world == null || plugin.getConfigManager().isWorldDisabled(world)) {
                 return;
             }
             

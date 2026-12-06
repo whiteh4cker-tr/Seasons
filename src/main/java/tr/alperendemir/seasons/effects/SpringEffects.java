@@ -58,6 +58,9 @@ public class SpringEffects implements Listener {
         }
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.SPRING) {
             Entity entity = event.getEntity();
+            if (plugin.getConfigManager().isWorldDisabled(entity.getWorld())) {
+                return;
+            }
             // Check if the entity has metadata indicating it was custom spawned
             if (entity.hasMetadata("springSpawned")) {
                 return; // Ignore entities spawned by this plugin
@@ -91,6 +94,9 @@ public class SpringEffects implements Listener {
     public void onChunkLoad(ChunkLoadEvent event) {
         if (plugin.getSeasonManager().getCurrentSeason() == SeasonManager.Season.SPRING) {
             Chunk chunk = event.getChunk();
+            if (plugin.getConfigManager().isWorldDisabled(chunk.getWorld())) {
+                return;
+            }
             
             try {
                 // Check if winter water freezing was enabled
