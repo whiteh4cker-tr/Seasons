@@ -44,7 +44,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT")
     compileOnly 'me.clip:placeholderapi:2.12.3'
     // SeasonsExpansion uses @NotNull. It used to leak onto the compile classpath by accident via
     // spigot-api -> joml -> kotlin-stdlib -> org.jetbrains:annotations:13.0, and spigot-api 26.3
